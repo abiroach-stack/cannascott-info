@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CannaPrice Scout | Strategic Merchandising Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0B0D0F;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .emerald-text { color: #00FF88; }
+        .emerald-bg { background-color: #00FF88; }
+        .emerald-border { border-color: #00FF88; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 380px;
+            max-height: 450px;
+        }
+        .glass-card {
+            background: #16191D;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 255, 136, 0.4);
+            transform: translateY(-4px);
+        }
+        .grain {
+            position: relative;
+        }
+        .grain::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_stock_noise.png');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .intelligence-tag {
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            padding: 4px 10px;
+            border: 1px solid #00FF88;
+            color: #00FF88;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-32 grain">
+
+    <header class="pt-28 pb-24 px-8 text-center bg-gradient-to-b from-black to-transparent border-b border-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="inline-block intelligence-tag mb-8 italic tracking-widest">Abi Roach | Strategic Merchandising</div>
+            <h1 class="text-6xl md:text-9xl font-black mb-8 italic tracking-tighter leading-none italic">CannaPrice <span class="emerald-text">Scout.</span></h1>
+            <p class="text-xl md:text-3xl font-light text-gray-400 max-w-4xl mx-auto leading-relaxed">
+                We don't just 'scrape data.' We harvest **Market Intelligence**. **CannaPrice Scout** is a global retail nervous system designed to automate **Strategic Merchandising** within a 5KM intelligence geofence.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-8 mt-24 space-y-40">
+
+        <!-- Section 1: 5KM Geofence -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-4xl md:text-6xl font-bold mb-10 italic leading-tight">The 5KM <br>Intelligence Geofence</h2>
+                <p class="text-xl text-gray-400 mb-10 leading-relaxed font-light">
+                    The platform is borderless, but its focus is surgical. Once a location is entered, the engine deploys a **Specialized 5KM Virtual Perimeter** designed to strip away the noise and read only **Cannabis Retail Intelligence**.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-card p-8 rounded-none border-l-4 emerald-border">
+                        <div class="text-4xl font-black text-white mb-2 italic">Global</div>
+                        <p class="text-xs uppercase tracking-tighter text-gray-500 font-bold">Infinite Deployment</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-none border-l-4 emerald-border">
+                        <div class="text-4xl font-black text-white mb-2 italic">5KM</div>
+                        <p class="text-xs uppercase tracking-tighter text-gray-500 font-bold">Strategic Radius</p>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div class="glass-card p-10 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 italic emerald-text">Market Intelligence Mode</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">High-level environmental scouting. We audit **licensed vs. illegal density** and market saturation to identify "Blue Ocean" expansion zones.</p>
+                </div>
+                <div class="glass-card p-10 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 italic emerald-text">Merchandising Surveillance</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Deep-menu intelligence. **Bypassing age gates and wrappers** to analyze competitor SKU depth, product mix, and real-time inventory strategies.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Comparison Radar -->
+        <section class="glass-card p-12 md:p-20 rounded-none border-y border-white/10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="chart-container">
+                        <canvas id="strategyRadar"></canvas>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 italic">The <span class="emerald-text">Agentic</span> Advantage</h2>
+                    <p class="text-lg text-gray-400 mb-8 leading-relaxed">
+                        Legacy tools provide raw CSV exports. **CannaPrice Scout** provides a competitive playbook. Our Agentic AI understands the **context** of the menu—benchmarking competitor movements against your internal **POS Data** to protect your margins.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-6">
+                            <div class="h-px w-16 emerald-bg"></div>
+                            <span class="text-xs font-black uppercase tracking-[0.2em] emerald-text">Active Advisor Logic</span>
+                        </div>
+                        <p class="text-sm text-gray-500 italic">**Bypassing age gates** is the entry point; synthesizing that data into **Strategic Merchandising** is the goal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: AI Advisor -->
+        <section>
+            <div class="max-w-4xl mx-auto text-center mb-24">
+                <h2 class="text-5xl md:text-7xl font-bold mb-8 italic">The Strategic Advisor</h2>
+                <p class="text-xl text-gray-400 font-light">
+                    Direct **POS API Integration** turns internal **COGS** into a market-winning weapon.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="glass-card p-10 rounded-lg">
+                    <div class="chart-container">
+                        <canvas id="marginAdvisorChart"></canvas>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center space-y-12">
+                    <div class="glass-card p-8 rounded-none border-r-4 emerald-border">
+                        <span class="intelligence-tag">Merchandising</span>
+                        <h4 class="text-2xl font-bold mt-4 mb-4 italic">Margin Shield Tech</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Synchronizes with your POS to calculate the **Margin Gap** between your inventory and the geofence average. Ensures you never lose a sale to local price drops.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-none border-r-4 emerald-border">
+                        <span class="intelligence-tag">Execution</span>
+                        <h4 class="text-2xl font-bold mt-4 mb-4 italic">Auto-Price Adjustment</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">The AI Advisor pushes **automated pricing shifts** to the POS when the Scouter detects competitor inventory dumps or aggressive discounts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Spatial Intel -->
+        <section class="py-32 bg-white/5 border-y border-white/5 px-8">
+            <div class="max-w-4xl mx-auto text-center mb-20">
+                <h2 class="text-4xl md:text-7xl font-bold italic mb-6 text-white tracking-tighter">Market Opportunity Delta</h2>
+                <p class="text-gray-500 text-lg uppercase tracking-widest font-black">Strategic Merchandising across the 5KM geofence</p>
+            </div>
+            <div class="w-full h-[600px] glass-card" id="spatialIntelligencePlot"></div>
+            <p class="text-center text-xs text-gray-600 mt-8 italic">Dark emerald clusters indicate **Blue Ocean** merchandising opportunities where your products can dominate high-margin whitespace.</p>
+        </section>
+
+        <!-- Section 5: Lifecycle -->
+        <section class="max-w-5xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-20 italic">The Intelligence Cycle</h2>
+            <div class="space-y-4">
+                <div class="glass-card p-10 flex flex-col md:flex-row md:items-center justify-between border-l-4 emerald-border">
+                    <div class="mb-4 md:mb-0">
+                        <span class="text-[0.6rem] font-black text-gray-600 uppercase tracking-widest">Step 01</span>
+                        <h3 class="text-3xl font-bold italic">Scouting</h3>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-md">Initialize the **5KM Geofence**. Agentically bypass barriers to harvest 100% of radius retail intelligence.</p>
+                </div>
+                <div class="glass-card p-10 flex flex-col md:flex-row md:items-center justify-between border-l-4 border-white/10">
+                    <div class="mb-4 md:mb-0">
+                        <span class="text-[0.6rem] font-black text-gray-600 uppercase tracking-widest">Step 02</span>
+                        <h3 class="text-3xl font-bold italic">Vetting</h3>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-md">Cross-reference results with **State registries**. Flag unlicensed operators to isolate pure legal market strategy.</p>
+                </div>
+                <div class="glass-card p-10 flex flex-col md:flex-row md:items-center justify-between border-l-4 border-white/10">
+                    <div class="mb-4 md:mb-0">
+                        <span class="text-[0.6rem] font-black text-gray-600 uppercase tracking-widest">Step 03</span>
+                        <h3 class="text-3xl font-bold italic">Synthesis</h3>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-md">**POS-Integrated COGS Benchmarking**. The AI Advisor creates a custom Strategic Merchandising playbook.</p>
+                </div>
+                <div class="glass-card p-10 flex flex-col md:flex-row md:items-center justify-between border-l-4 border-white/10 bg-emerald-950/10">
+                    <div class="mb-4 md:mb-0">
+                        <span class="text-[0.6rem] font-black emerald-text uppercase tracking-widest">Step 04</span>
+                        <h3 class="text-3xl font-bold italic text-white">Execution</h3>
+                    </div>
+                    <p class="text-sm text-emerald-100/60 max-w-md">Push automated price shifts to the shelf. Protect margins. Win the local market in real-time.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-60 border-t border-white/5 py-40 bg-black text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-8 relative z-10">
+            <h2 class="text-5xl md:text-8xl font-black mb-10 italic tracking-tighter leading-none italic">Intelligence <span class="emerald-text">Is Power.</span></h2>
+            <p class="text-gray-500 text-xl font-light mb-16 leading-relaxed max-w-2xl mx-auto italic">
+                CannaPrice Scout: The definitive national retail nervous system for strategic merchandising.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-8 items-center">
+                <a href="https://tinyurl.com/cannaprice" class="px-14 py-6 bg-white text-black font-black uppercase tracking-widest text-xs hover:bg-emerald-400 transition-all rounded-none">Launch System</a>
+                <a href="https://abiroach.com" class="text-white font-black uppercase tracking-widest text-xs border-b-2 border-emerald-500 pb-2">AbiRoach.com</a>
+            </div>
+            <p class="mt-24 text-[0.5rem] text-gray-700 tracking-[1.5em] uppercase font-black">Scout Intelligence &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            let words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            for (let i = 0; i < words.length; i++) {
+                if ((currentLine + words[i]).length > 16) {
+                    if (currentLine.trim() !== '') lines.push(currentLine.trim());
+                    currentLine = words[i] + ' ';
+                } else {
+                    currentLine += words[i] + ' ';
+                }
+            }
+            if (currentLine.trim() !== '') lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const tooltipConfig = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            return Array.isArray(label) ? label.join(' ') : label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const ctxRadar = document.getElementById('strategyRadar').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ["Strategic Advisor", "Merch Intelligence", "Margin Shield", "5KM Geofence", "Deep SKU Search"].map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Legacy Scraping',
+                        data: [10, 30, 20, 15, 35],
+                        borderColor: 'rgba(255,255,255,0.2)',
+                        backgroundColor: 'rgba(255,255,255,0.05)',
+                        pointBackgroundColor: '#FFFFFF'
+                    },
+                    {
+                        label: 'CannaPrice Scout',
+                        data: [100, 95, 98, 100, 95],
+                        borderColor: '#00FF88',
+                        backgroundColor: 'rgba(0,255,136,0.15)',
+                        pointBackgroundColor: '#00FF88'
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        angleLines: { color: 'rgba(255,255,255,0.1)' },
+                        pointLabels: { color: '#888888', font: { size: 10, weight: 'bold' } },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { labels: { color: '#FFFFFF', font: { weight: 'bold' } } },
+                    tooltip: tooltipConfig.plugins.tooltip
+                }
+            }
+        });
+
+        const ctxMargin = document.getElementById('marginAdvisorChart').getContext('2d');
+        new Chart(ctxMargin, {
+            type: 'bar',
+            data: {
+                labels: ["Flower Pricing Strategy", "Concentrate Yields", "Vape Cartridge ABV", "Edible Margin Gap"].map(wrapLabel),
+                datasets: [
+                    {
+                        label: 'Internal COGS',
+                        data: [12.5, 24, 15, 7.5],
+                        backgroundColor: '#FFFFFF',
+                        borderRadius: 0
+                    },
+                    {
+                        label: 'Geofence Market Avg',
+                        data: [42, 58, 40, 25],
+                        backgroundColor: 'rgba(255,255,255,0.05)',
+                        borderColor: '#00FF88',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Strategic AI Price',
+                        data: [40, 55, 38, 22],
+                        backgroundColor: '#00FF88',
+                        borderRadius: 0
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#888' } },
+                    y: { ticks: { color: '#FFF', font: { weight: 'bold' } }, grid: { display: false } }
+                },
+                plugins: {
+                    legend: { labels: { color: '#FFF' } },
+                    tooltip: tooltipConfig.plugins.tooltip
+                }
+            }
+        });
+
+        const points = 350;
+        const xData = Array.from({length: points}, () => Math.random() * 5);
+        const yData = xData.map(x => (x * -5) + 20 + (Math.random() * 40 - 20));
+
+        const trace = {
+            x: xData,
+            y: yData,
+            mode: 'markers',
+            type: 'scattergl',
+            marker: {
+                size: 8,
+                color: yData,
+                colorscale: [[0, '#00FF88'], [0.5, '#FFFFFF'], [1, '#FF1744']],
+                opacity: 0.8,
+                line: { width: 0.5, color: '#0B0D0F' }
+            },
+            text: xData.map((x, i) => `Intelligence Radius: ${x.toFixed(2)}km<br>Opportunity Delta: ${yData[i].toFixed(1)}%`),
+            hoverinfo: 'text'
+        };
+
+        const layout = {
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { color: '#888', family: 'Inter' },
+            xaxis: { title: 'Geofence Intelligence Radius (km)', gridcolor: 'rgba(255,255,255,0.03)', zeroline: false },
+            yaxis: { title: 'Merchandising Opportunity Delta (%)', gridcolor: 'rgba(255,255,255,0.03)', zerolinecolor: '#00FF88' },
+            margin: { t: 0, b: 60, l: 60, r: 20 },
+            showlegend: false
+        };
+
+        Plotly.newPlot('spatialIntelligencePlot', [trace], layout, {responsive: true, displayModeBar: false});
+    </script>
+</body>
+</html>
